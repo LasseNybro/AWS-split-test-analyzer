@@ -18,35 +18,16 @@ provider "aws" {
   region = "eu-north-1"
 }
 
-locals {
+// Split test analyser infrastructure
+module "split-test-analyzer" {
+    source = "./split-test-analyzer-infrastructure"
+
     service_name = "split-test-analyser"
 }
 
-module "dynamodb" {
-    source = "./dynamodb"
+// Websocket test infrastructure
+/* module "websocket-test" {
+    source = "./websocket-test-infrastructure"
 
-    service_name = local.service_name
-}
-
-module "lambda" {
-    source = "./lambda"
-
-    service_name  = local.service_name
-    dynamodb_arn  = module.dynamodb.dynamodb_arn
-    sqs_queue_arn = module.sqs.sqs_queue_arn
-    dynamodb_table_name = module.dynamodb.dynamodb_table_name
-}
-
-module "sqs" {
-    source = "./sqs"
-
-    service_name = "${local.service_name}-data"
-}
-
-module "api_gateway" {
-    source = "./api-gateway"
-
-    service_name          = local.service_name
-    sqs_queue_id          = module.sqs.sqs_queue_id
-    sqs_queue_arn         = module.sqs.sqs_queue_arn
-}
+    service_name = "websocket-test"
+} */
