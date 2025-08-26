@@ -35,6 +35,22 @@ resource "aws_apigatewayv2_stage" "api_stage" {
   auto_deploy = true
 }
 
+resource "aws_apigatewayv2_domain_name" "domain_name" {
+  domain_name = "api.lnybro.dk"
+
+  domain_name_configuration {
+    certificate_arn = aws_acm_certificate.example.arn
+    endpoint_type   = "REGIONAL"
+    security_policy = "TLS_1_2"
+  }
+}
+
+resource "aws_apigatewayv2_api_mapping" "api_gateway_mapping" {
+  api_id      = aws_apigatewayv2_api.api_gateway.id
+  domain_name = aws_apigatewayv2_domain_name.domain_name.id
+  stage       = aws_apigatewayv2_stage.api_stage.id
+}
+
 resource "aws_iam_role" "api_gateway_role" {
   name = "${var.service_name}-api-gateway-role"
 
